@@ -1,0 +1,2040 @@
+
+/* =====================================
+   SAGESPACE - WEBSITE DESIGN
+===================================== */
+
+/* 1. BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 sans-serif;
+    background-color: #f7f8f3;
+    color: #344c42;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* 2. COLOUR VARIABLES */
+
+:root {
+    --cream: #f7f8f3;
+    --white: #ffffff;
+    --sage-light: #e9f0e6;
+    --sage: #c8dbc7;
+    --sage-medium: #a9c5ac;
+    --sage-dark: #6d9275;
+    --forest: #344c42;
+    --text: #344c42;
+    --muted: #89958b;
+    --border: #e9ede5;
+    --peach: #f4e5d8;
+    --yellow: #f5efd9;
+    --shadow: 0 5px 22px rgba(52, 76, 66, 0.045);
+}
+
+
+/* 3. MAIN LAYOUT */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 4. SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+    padding: 30px 19px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px;
+    margin-bottom: 48px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.brand span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.nav-heading {
+    font-size: 10px;
+    font-weight: 700;
+    color: #a0aaa0;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 11px;
+    color: #77847a;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    background: var(--cream);
+    color: var(--forest);
+}
+
+.nav-link.active {
+    background: var(--sage-light);
+    color: var(--forest);
+    font-weight: 650;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.account-heading {
+    margin-top: 35px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+}
+
+.support-card {
+    background: #f4f7f0;
+    border-radius: 15px;
+    padding: 17px;
+}
+
+.support-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.support-card h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.support-card p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #819084;
+}
+
+.sidebar-footer {
+    font-size: 10px;
+    color: #a0aaa0;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* 5. MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 45px;
+    max-width: 1650px;
+    margin: 0 auto;
+}
+
+
+/* 6. TOP BAR */
+
+.topbar {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    color: #7e8c81;
+    font-size: 12px;
+}
+
+.breadcrumb span {
+    padding: 0 9px;
+    color: #c0c8bf;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+.date-display {
+    font-size: 12px;
+    color: #7e8c81;
+}
+
+.notification-button {
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    position: relative;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #d78d76;
+    border: 1px solid white;
+    border-radius: 50%;
+    top: 6px;
+    right: 7px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    background: var(--sage);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--forest);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 23px;
+    color: var(--forest);
+    cursor: pointer;
+}
+
+
+/* 7. WELCOME SECTION */
+
+.welcome-section {
+    background: #eaf1e7;
+    border-radius: 20px;
+    margin: 32px 0 39px;
+    padding: 33px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    min-height: 190px;
+}
+
+.eyebrow {
+    color: #829884;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -1.2px;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 span {
+    color: #8eae8e;
+    font-size: 24px;
+}
+
+.welcome-description {
+    font-size: 13px;
+    color: #748678;
+    line-height: 1.7;
+}
+
+.welcome-decoration {
+    width: 135px;
+    height: 135px;
+    background: #dce9d9;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 35px;
+}
+
+.sun-circle {
+    font-size: 65px;
+    color: #9bb99a;
+}
+
+.leaf-decoration {
+    position: absolute;
+    font-size: 30px;
+    right: -8px;
+    bottom: 4px;
+    color: #799b7c;
+}
+
+
+/* 8. SECTION HEADINGS */
+
+.section-block {
+    margin-bottom: 38px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 19px;
+    gap: 12px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 7px;
+}
+
+.section-description {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.live-label,
+.sample-label {
+    font-size: 10px;
+    color: #879889;
+    background: #edf2e9;
+    padding: 8px 12px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #8bad8a;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+
+/* 9. OVERVIEW CARDS */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.wellbeing-card,
+.status-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    color: #929f93;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.small-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--sage-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--sage-dark);
+    font-size: 18px;
+}
+
+.emotion-content,
+.status-main {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin: 25px 0;
+}
+
+.emotion-illustration {
+    width: 61px;
+    height: 61px;
+    border-radius: 18px;
+    background: #edf3e9;
+    color: #759777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.emotion-content h3,
+.status-main h3 {
+    font-size: 17px;
+    color: var(--forest);
+    margin-bottom: 6px;
+}
+
+.emotion-content p,
+.status-main p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.status-symbol {
+    width: 61px;
+    height: 61px;
+    border-radius: 18px;
+    background: #f6efe4;
+    color: #bb9872;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f1ec;
+    font-size: 10px;
+    color: #9aa49a;
+}
+
+.status-pill {
+    color: #879889;
+    background: #edf2e9;
+    border-radius: 20px;
+    padding: 3px 9px;
+}
+
+
+/* 10. ENVIRONMENT CARDS */
+
+.environment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 18px;
+    align-items: stretch;
+}
+.environment-grid .environment-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 170px;
+    height: 100%;
+}
+
+
+.environment-card {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 21px;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.environment-icon {
+    width: 51px;
+    height: 51px;
+    min-width: 51px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.temperature-icon {
+    background: #f7e9df;
+    color: #c38d6c;
+}
+
+.light-icon {
+    background: #f7f0dc;
+    color: #b69b5e;
+}
+
+.environment-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.environment-info p {
+    font-size: 11px;
+    color: #849084;
+    margin-bottom: 5px;
+}
+
+.environment-info h3 {
+    font-size: 22px;
+    color: var(--forest);
+    margin-bottom: 3px;
+}
+
+.environment-info span {
+    font-size: 10px;
+    color: #a3aca2;
+}
+
+.environment-note {
+    font-size: 10px;
+    color: #78917a;
+    background: #edf3ea;
+    padding: 7px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+
+/* 11. WELLNESS AND ACTIVITY */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 38px;
+}
+
+.wellness-card,
+.activity-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    scroll-margin-top: 25px;
+}
+
+.wellness-card {
+    background: #f0f4eb;
+    border-color: #e6eddf;
+}
+
+.wellness-flower {
+    font-size: 25px;
+    color: #91ad8d;
+}
+
+.recommendation-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.recommendation-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    background: #e1ebdc;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.recommendation-content h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--forest);
+}
+
+.recommendation-content p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #819083;
+}
+
+.primary-button {
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #526e5b;
+    transform: translateY(-1px);
+}
+
+.primary-button span {
+    margin-left: 10px;
+}
+
+.break-message {
+    font-size: 11px;
+    color: #718b74;
+    margin-top: 12px;
+    min-height: 15px;
+}
+
+
+/* 12. RECENT ACTIVITY */
+
+.view-link {
+    font-size: 11px;
+    color: #7d9c7f;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f1ec;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.activity-green {
+    background: #eaf1e6;
+    color: #779b79;
+}
+
+.activity-yellow {
+    background: #f7f0df;
+    color: #b99b60;
+}
+
+.activity-pink {
+    background: #f5e9e7;
+    color: #c18b83;
+}
+
+.activity-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-details h4 {
+    font-size: 11px;
+    margin-bottom: 5px;
+    color: var(--forest);
+}
+
+.activity-details p {
+    font-size: 10px;
+    color: #9ba49a;
+}
+
+.activity-time {
+    font-size: 9px;
+    color: #a2aaa1;
+    white-space: nowrap;
+}
+
+
+/* 13. FOOTER */
+
+.page-footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 0 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.page-footer p {
+    font-size: 11px;
+    color: #829184;
+}
+
+.page-footer span {
+    font-size: 10px;
+    color: #a2aaa1;
+}
+
+
+/* 14. EXTRA PLACEHOLDER SECTIONS */
+
+.extra-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    scroll-margin-top: 25px;
+}
+
+.extra-section h2 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.extra-section p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+
+    .sidebar {
+        width: 225px;
+        min-width: 225px;
+    }
+
+    .main-content {
+        padding: 0 25px;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -270px;
+        width: 255px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.25s ease;
+        box-shadow: 5px 0 25px rgba(0,0,0,0.06);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 0 18px;
+    }
+
+    .topbar {
+        height: 70px;
+        gap: 12px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .topbar-right {
+        margin-left: auto;
+        gap: 11px;
+    }
+
+    .date-display {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 27px 23px;
+        margin-top: 22px;
+        min-height: 160px;
+    }
+
+    .welcome-decoration {
+        width: 85px;
+        height: 85px;
+        margin-right: 3px;
+    }
+
+    .sun-circle {
+        font-size: 42px;
+    }
+
+    .welcome-text h1 {
+        font-size: 25px;
+    }
+
+    .welcome-description {
+        font-size: 11px;
+    }
+
+    .overview-grid,
+    .environment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .environment-card {
+        padding: 17px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .main-content {
+        padding: 0 13px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 24px 19px;
+    }
+
+    .wellbeing-card,
+    .status-card,
+    .wellness-card,
+    .activity-card {
+        padding: 18px;
+    }
+
+    .environment-note {
+        display: none;
+    }
+
+    .card-bottom {
+        font-size: 9px;
+    }
+
+}
+
+/* =================================
+   MONITORING CONTROL PANEL
+================================= */
+
+.monitoring-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+
+    background: #edf3e9;
+    border: 1px solid #dce8d9;
+    border-radius: 24px;
+
+    padding: 35px 40px;
+    margin: 35px 0;
+
+    flex-wrap: wrap;
+}
+
+.monitoring-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.monitoring-info h2 {
+    color: #354e43;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.monitoring-info > p:not(.eyebrow) {
+    color: #718579;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.monitoring-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+
+    color: #526b5b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #a6aaa6;
+}
+
+.monitoring-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 230px;
+}
+
+.monitoring-actions button {
+    min-width: 210px;
+}
+
+.secondary-button {
+    background: #ffffff;
+    color: #354e43;
+    border: 1px solid #cbd9ca;
+    border-radius: 12px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.monitoring-actions p {
+    color: #718579;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 260px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .monitoring-panel {
+        padding: 25px 22px;
+        gap: 25px;
+    }
+
+    .monitoring-info h2 {
+        font-size: 24px;
+    }
+
+    .monitoring-actions {
+        width: 100%;
+    }
+
+    .monitoring-actions button {
+        width: 100%;
+    }
+}
+/* LOGIN AND REGISTRATION */
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: #f7f8f3;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(64, 92, 72, 0.08);
+    text-align: center;
+}
+
+.auth-card .brand-icon {
+    font-size: 42px;
+    color: #6b9b78;
+}
+
+.auth-card h1,
+.auth-card h2 {
+    color: #405c48;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #e2e8df;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #6b9b78;
+    color: white;
+    cursor: pointer;
+}
+
+.auth-card a {
+    color: #527c5e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#authMessage {
+    color: #b65f5f;
+}
+
+/* =====================================================
+   SAGESPACE - STUDENT PROFILE POP-UP
+===================================================== */
+
+.profile-modal[hidden] {
+    display: none !important;
+}
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(35, 42, 38, 0.45);
+    backdrop-filter: blur(5px);
+}
+
+.profile-modal-content {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf9;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+    animation: profilePopIn 0.25s ease;
+}
+
+.profile-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-modal-header h2 {
+    margin: 0;
+    color: #35483d;
+    font-size: 23px;
+}
+
+.close-profile-button {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f0eee8;
+    color: #35483d;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.close-profile-button:hover {
+    background: #e3e5dc;
+}
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e9e7df;
+}
+
+.profile-picture {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dce7dc;
+    color: #35483d;
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.profile-information h3 {
+    margin: 5px 0;
+    color: #35483d;
+    font-size: 21px;
+}
+
+.profile-information p {
+    margin: 5px 0 12px;
+    color: #777d76;
+    font-size: 14px;
+}
+
+.profile-role {
+    background: #edf2e9;
+    color: #526b55;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.profile-details {
+    padding-top: 22px;
+}
+
+.profile-details h3 {
+    color: #35483d;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.profile-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid #efeee8;
+}
+
+.profile-detail-row span {
+    color: #858980;
+    font-size: 12px;
+}
+
+.profile-detail-row strong {
+    color: #35483d;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+@keyframes profilePopIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MOBILE PROFILE WINDOW */
+@media (max-width: 480px) {
+    .profile-modal-content {
+        padding: 22px;
+        border-radius: 18px;
+    }
+}
+
+/* =========================================
+   SAGESPACE HIGH-STRESS REMINDER POP-UP
+========================================= */
+
+.stress-reminder-overlay[hidden] {
+    display: none !important;
+}
+
+.stress-reminder-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(35, 45, 38, 0.48);
+    backdrop-filter: blur(5px);
+}
+
+.stress-reminder-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+
+    padding: 32px 28px;
+    border-radius: 24px;
+
+    background: #fffdf8;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+
+    text-align: center;
+    animation: stressReminderAppear 0.3s ease;
+}
+
+.stress-reminder-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f0eee8;
+    color: #526052;
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.stress-reminder-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.stress-reminder-label {
+    margin-bottom: 10px;
+    color: #82947d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.stress-reminder-card h2 {
+    margin: 0 0 14px;
+    color: #405747;
+    font-size: 25px;
+}
+
+.stress-reminder-description {
+    color: #777d75;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.stress-reminder-suggestion {
+    margin: 22px 0;
+    padding: 17px;
+
+    border-radius: 16px;
+    background: #edf3eb;
+
+    color: #526b55;
+    text-align: left;
+}
+
+.stress-reminder-suggestion strong {
+    font-size: 14px;
+}
+
+.stress-reminder-suggestion p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stress-reminder-primary,
+.stress-reminder-secondary {
+    width: 100%;
+    padding: 13px;
+    border-radius: 13px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.stress-reminder-primary {
+    border: none;
+    background: #718b70;
+    color: white;
+    font-weight: 600;
+}
+
+.stress-reminder-primary:hover {
+    background: #5e795e;
+}
+
+.stress-reminder-secondary {
+    margin-top: 9px;
+    border: none;
+    background: transparent;
+    color: #858980;
+}
+
+@keyframes stressReminderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .stress-reminder-card {
+        padding: 27px 21px;
+    }
+
+    .stress-reminder-card h2 {
+        font-size: 22px;
+    }
+}
+/* =========================================
+   SAGESPACE TOP BAR AND PROFILE
+========================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.avatar {
+    cursor: pointer;
+}
+
+/* =========================================
+   PROFILE MODAL
+========================================= */
+
+.profile-modal[hidden] {
+    display: none !important;
+}
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(30, 40, 32, 0.35);
+}
+
+.profile-modal-content {
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 25px;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.profile-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-profile-button {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.profile-information {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.profile-picture {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #e7eee5;
+    color: #405c48;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.profile-role {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-top: 8px;
+    border-radius: 20px;
+    background: #eef4ed;
+    color: #526b55;
+    font-size: 13px;
+}
+
+.profile-details {
+    padding: 15px 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.profile-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.profile-detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#logoutButton {
+    width: 100%;
+    margin-top: 20px;
+    cursor: pointer;
+}.logout-button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #a84f4f;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #8e3e3e;
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* ENVIRONMENTAL PREFERENCES */
+
+.environment-preferences {
+    margin-top: 30px;
+}
+
+.preference-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #eeeeee;
+    margin-top: 20px;
+    max-width: 600px;
+}
+
+.preference-card h3 {
+    margin: 20px 0 12px;
+}
+
+.preference-card label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 500;
+}
+
+.preference-card input,
+.preference-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #ffffff;
+
+}
+
+#saveEnvironmentPreferences {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #a84f4f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#preferenceMessage {
+    margin-top: 12px;
+}
+/* ENVIRONMENTAL NOTIFICATION POPUP */
+.environment-notification {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+/* Keep popup hidden until triggered */
+.environment-notification[hidden] {
+    display: none !important;
+}
+
+.notification-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.notification-content h3 {
+    color: #8b4545;
+    margin-bottom: 15px;
+}
+
+.notification-content p {
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#closeEnvironmentalNotification {
+    background: #a84f4f;
+    color: white;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+/* SOUND CLASSIFICATION DISPLAY */
+
+#soundClassification {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 5px 0;
+    line-height: 1.3;
+}
+
+#audioMessage {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 5px 0 12px;
+}
+/* =================================
+   STUDY INSIGHTS
+================================== */
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.insights-card {
+    background: #ffffff;
+    border: 1px solid #e9ede5;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(52, 76, 66, 0.04);
+}
+
+.insights-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9f0e6;
+    border-radius: 14px;
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+.insights-card h3 {
+    color: #344c42;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.insights-card p {
+    color: #89958b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   STUDY PATTERNS PAGE
+================================= */
+
+.study-patterns-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+.back-dashboard {
+    display: inline-block;
+    margin-bottom: 30px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 500;
+}
+
+.patterns-header {
+    margin-bottom: 35px;
+}
+
+.patterns-header h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.patterns-header p {
+    color: #777;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.patterns-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.patterns-filter select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.pattern-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.pattern-card h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.pattern-card p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pattern-card canvas {
+    width: 100%;
+    max-height: 300px;
+    margin-top: 20px;
+}
+
+.pattern-card-wide {
+    grid-column: 1 / -1;
+}
+
+.patterns-status {
+    text-align: center;
+    color: #888;
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .study-patterns-page {
+        padding: 25px 18px;
+    }
+
+    .patterns-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pattern-card-wide {
+        grid-column: auto;
+    }
+
+    .patterns-header h1 {
+        font-size: 26px;
+    }
+}
+/* CLICKABLE OVERALL STUDY PATTERNS CARD */
+
+.overall-patterns-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overall-patterns-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.view-patterns-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #8b3f58;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* =====================================
+   WELLNESS CORNER
+===================================== */
+
+.wellness-section {
+    padding: 45px 55px;
+    margin: 35px 0;
+    background: #f0f5ec;
+    border: 1px solid #dce8d8;
+    border-radius: 28px;
+}
+
+.wellness-heading {
+    margin-bottom: 28px;
+}
+
+.wellness-heading h2 {
+    color: #344e43;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.wellness-heading > p:last-child {
+    color: #788c7e;
+    font-size: 15px;
+}
+
+.wellness-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wellness-card {
+    background: #ffffff;
+    border: 1px solid #e2ebdf;
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    box-shadow: 0 5px 18px rgba(52, 78, 67, 0.04);
+}
+
+.wellness-card h3 {
+    color: #344e43;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.wellness-card > p {
+    color: #829187;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wellness-button {
+    background: #edf3e9;
+    color: #405c4d;
+    border: 1px solid #dce8d8;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.wellness-button:hover {
+    background: #dce9d8;
+    transform: translateY(-2px);
+}
+
+.primary-wellness-button {
+    background: #344e43;
+    color: #ffffff;
+    border-color: #344e43;
+}
+
+.primary-wellness-button:hover {
+    background: #496b58;
+    color: #ffffff;
+}
+
+.wellness-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0;
+    width: 100%;
+}
+
+/* GUIDED BREATHING */
+
+.breathing-circle {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #e1eddd;
+    border: 8px solid #c9ddc5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 10px;
+    color: #405c4d;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: 0 0 0 10px #f3f7f0;
+}
+
+.breathing-circle.is-breathing {
+    animation: breathingAnimation 10s ease-in-out infinite;
+}
+
+@keyframes breathingAnimation {
+    0%, 40% {
+        transform: scale(1);
+        background: #e1eddd;
+    }
+
+    60% {
+        transform: scale(1.2);
+        background: #c9ddc5;
+    }
+
+    100% {
+        transform: scale(1);
+        background: #e1eddd;
+    }
+}
+
+.wellness-timer {
+    color: #344e43 !important;
+    font-size: 23px !important;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+/* DAILY AFFIRMATIONS */
+
+.affirmation-content {
+    background: #f5f8f2;
+    border-radius: 18px;
+    padding: 28px 20px;
+    margin: 25px 0 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.affirmation-content span {
+    color: #8eaa8c;
+    font-size: 28px;
+}
+
+.affirmation-content p {
+    color: #496453;
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* FOCUS TIMER */
+
+.focus-mode {
+    background: #edf3e9;
+    color: #496453;
+    border-radius: 20px;
+    padding: 9px 18px;
+    margin: 22px 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.focus-time {
+    color: #344e43;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1000px) {
+    .wellness-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .wellness-section {
+        padding: 30px 18px;
+    }
+
+    .wellness-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wellness-heading h2 {
+        font-size: 25px;
+    }
+}

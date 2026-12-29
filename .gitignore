@@ -1,0 +1,18 @@
+FYP_website/Continue Emotion Detection (83).html
+# Firebase credentials
+firebase_backend/firebase-service-account.json
+flask_backend/firebase-service-account.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Local environment files
+.env
+flask_backend/webcam_test.jpg
+flask_backend/webcam_test.jpg

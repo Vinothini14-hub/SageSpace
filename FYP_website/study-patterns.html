@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Patterns | SageSpace</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <main class="study-patterns-page">
+
+        <a href="index.html" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+        <header class="patterns-header">
+            <p class="eyebrow">YOUR STUDY JOURNEY</p>
+            <h1>Overall Study Patterns</h1>
+            <p>
+                Explore your facial expression observations,
+                audio activity, and study environment readings
+                through historical trends and visual summaries.
+            </p>
+        </header>
+
+        <section class="patterns-filter">
+    <label for="patternsPeriod">View Study Patterns</label>
+
+    <select id="patternsPeriod">
+        <option value="daily">Daily</option>
+        <option value="weekly" selected>Weekly</option>
+        <option value="monthly">Monthly</option>
+    </select>
+</section>
+<div class="patterns-date-filter">
+    <label for="patternsDate">Select Date</label>
+    <input type="date" id="patternsDate">
+</div>
+
+        <section class="patterns-grid">
+
+            <article class="pattern-card">
+                <h2>Facial Expression Trends</h2>
+                <p>
+                    Observe the frequency of detected facial
+                    expressions over time.
+                </p>
+                <canvas id="facialPatternsChart"></canvas>
+            </article>
+
+            <article class="pattern-card">
+                <h2>Audio Observation Trends</h2>
+                <p>
+                    Review changes in background sound levels
+                    during study sessions.
+                </p>
+                <canvas id="audioPatternsChart"></canvas>
+            </article>
+
+            <article class="pattern-card pattern-card-wide">
+                <h2>Study Environment Trends</h2>
+                <p>
+                    Track temperature and lighting readings
+                    throughout your study sessions.
+                </p>
+                <canvas id="environmentPatternsChart"></canvas>
+            </article>
+
+        </section>
+
+        <p id="patternsStatus" class="patterns-status">
+            Loading your study patterns...
+        </p>
+
+    </main>
+<script type="module">
+import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+const firebaseConfig = {
+    apiKey: "AIzaSyDyeXWJmBvsVB6lQQWWIPVexDtFi7ejo5k",
+    authDomain: "sagespace-22326.firebaseapp.com",
+    projectId: "sagespace-22326",
+    storageBucket: "sagespace-22326.firebasestorage.app",
+    messagingSenderId: "843040244117",
+    appId: "1:843040244117:web:eef3957a6bec30df0d769c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+console.log("Study Patterns Firebase initialized.");
+const patternsDate = document.getElementById("patternsDate");
+const patternsPeriod = document.getElementById("patternsPeriod");
+
+patternsPeriod.addEventListener("change", updateStudyPatterns);
+patternsDate.addEventListener("change", updateStudyPatterns);
+
+
+const today = new Date();
+const malaysiaDate = new Date(
+    today.toLocaleString("en-US", {
+        timeZone: "Asia/Kuala_Lumpur"
+    })
+);
+
+patternsDate.value =
+    `${malaysiaDate.getFullYear()}-${String(malaysiaDate.getMonth() + 1).padStart(2, "0")}-${String(malaysiaDate.getDate()).padStart(2, "0")}`;
+
+let facialObservationData = [];
+let audioObservationData = [];
+let environmentObservationData = [];
+
+function loadStudentObservations(studentId) {
+
+    const emotionQuery = query(
+        collection(db, "emotion_observations"),
+        where("studentId", "==", studentId)
+    );
+
+    const audioQuery = query(
+        collection(db, "audio_observations"),
+        where("studentId", "==", studentId)
+    );
+
+    const environmentQuery = query(
+        collection(db, "environment_observations"),
+        where("studentId", "==", studentId)
+    );
+
+    const handleError = (error) => {
+        console.error("Error loading study observations:", error);
+
+        document.getElementById("patternsStatus").textContent =
+            "Unable to load study observations.";
+    };
+
+    onSnapshot(emotionQuery, (snapshot) => {
+        console.log("Facial real-time listener started.");
+        facialObservationData = snapshot.docs.map(doc => doc.data());
+        
+
+        console.log("Facial data:", facialObservationData[0]);
+
+        updateStudyPatterns();
+
+        document.getElementById("patternsStatus").textContent =
+            "Your study observations are updating in real time.";
+    }, handleError);
+
+    onSnapshot(audioQuery, (snapshot) => {
+        audioObservationData = snapshot.docs.map(doc => doc.data());
+
+        console.log("Audio data:", audioObservationData[0]);
+
+        updateStudyPatterns();
+    }, handleError);
+
+    onSnapshot(environmentQuery, (snapshot) => {
+        environmentObservationData = snapshot.docs.map(doc => doc.data());
+
+        console.log("Environment data:", environmentObservationData[0]);
+
+        updateStudyPatterns();
+    }, handleError);
+}
+function getMalaysiaDate(observedAt) {
+    if (!observedAt) return null;
+
+    return new Date(
+        new Date(observedAt).toLocaleString("en-US", {
+            timeZone: "Asia/Kuala_Lumpur"
+        })
+    );
+}
+
+function getDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+function getSelectedDateRange(period, selectedDate) {
+    const referenceDate = new Date(`${selectedDate}T12:00:00`);
+
+    let startDate = new Date(referenceDate);
+    let endDate = new Date(referenceDate);
+
+    if (period === "weekly") {
+        const day = referenceDate.getDay();
+        const mondayOffset = day === 0 ? -6 : 1 - day;
+
+        startDate.setDate(referenceDate.getDate() + mondayOffset);
+        endDate = new Date(startDate);
+        endDate.setDate(startDate.getDate() + 6);
+    }
+
+    if (period === "monthly") {
+        startDate = new Date(
+            referenceDate.getFullYear(),
+            referenceDate.getMonth(),
+            1
+        );
+
+        endDate = new Date(
+            referenceDate.getFullYear(),
+            referenceDate.getMonth() + 1,
+            0
+        );
+    }
+
+    return { startDate, endDate };
+}
+
+function filterObservationsByDate(data, startDate, endDate) {
+    return data.filter(item => {
+        const observationDate = getMalaysiaDate(item.observedAt);
+
+        if (!observationDate) return false;
+
+        const dateKey = getDateKey(observationDate);
+        const startKey = getDateKey(startDate);
+        const endKey = getDateKey(endDate);
+
+        return dateKey >= startKey && dateKey <= endKey;
+    });
+}
+
+function getPeriodLabels(period, startDate, endDate) {
+    const labels = [];
+
+    if (period === "daily") {
+        for (let hour = 0; hour < 24; hour++) {
+            labels.push(
+                `${String(hour).padStart(2, "0")}:00`
+            );
+        }
+    } else {
+        const currentDate = new Date(startDate);
+
+        while (currentDate <= endDate) {
+            labels.push(getDateKey(currentDate));
+
+            currentDate.setDate(currentDate.getDate() + 1);
+        }
+    }
+
+    return labels;
+}
+
+function updateStudyPatterns() {
+    renderFacialChart();
+    renderAudioChart();
+    renderEnvironmentChart();
+
+    console.log("Study patterns updated:", {
+        period: patternsPeriod.value,
+        date: patternsDate.value
+    });
+}
+
+function renderFacialChart() {
+    const period = patternsPeriod.value;
+    const selectedDate = patternsDate.value;
+
+    const { startDate, endDate } =
+        getSelectedDateRange(period, selectedDate);
+
+    const filteredData = filterObservationsByDate(
+        facialObservationData,
+        startDate,
+        endDate
+    );
+
+    const labels = getPeriodLabels(
+        period,
+        startDate,
+        endDate
+    );
+
+    const emotions = ["happy", "sad", "neutral", "angry", "other"];
+
+    const datasets = emotions.map(emotion => ({
+        label: emotion.charAt(0).toUpperCase() + emotion.slice(1),
+        data: labels.map(label => {
+            return filteredData.filter(item => {
+                const date = getMalaysiaDate(item.observedAt);
+
+                if (!date) return false;
+
+                if (period === "daily") {
+                    return (
+                        getDateKey(date) === selectedDate &&
+                        date.getHours() === Number(label.slice(0, 2)) &&
+                        (item.emotion || "other") === emotion
+                    );
+                }
+
+                return (
+                    getDateKey(date) === label &&
+                    (item.emotion || "other") === emotion
+                );
+            }).length;
+        }),
+        borderWidth: 1
+    }));
+
+    const ctx = document.getElementById("facialPatternsChart");
+
+    if (window.facialChart) {
+        window.facialChart.destroy();
+    }
+
+    window.facialChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels,
+            datasets
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+}
+function renderAudioChart() {
+    const period = patternsPeriod.value;
+    const selectedDate = patternsDate.value;
+
+    const { startDate, endDate } =
+        getSelectedDateRange(period, selectedDate);
+
+    const filteredData = filterObservationsByDate(
+        audioObservationData,
+        startDate,
+        endDate
+    );
+
+    const labels = getPeriodLabels(
+        period,
+        startDate,
+        endDate
+    );
+
+    const averageLevels = labels.map(label => {
+        const observations = filteredData.filter(item => {
+            const date = getMalaysiaDate(item.observedAt);
+
+            if (!date) return false;
+
+            if (period === "daily") {
+                return (
+                    getDateKey(date) === selectedDate &&
+                    date.getHours() === Number(label.slice(0, 2))
+                );
+            }
+
+            return getDateKey(date) === label;
+        });
+
+        if (observations.length === 0) return null;
+
+        const total = observations.reduce(
+            (sum, item) => sum + Number(item.soundLevel),
+            0
+        );
+
+        return Number((total / observations.length).toFixed(2));
+    });
+
+    const ctx = document.getElementById("audioPatternsChart");
+
+    if (window.audioChart) {
+        window.audioChart.destroy();
+    }
+
+    window.audioChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels,
+            datasets: [{
+                label: "Average Sound Level (dBFS)",
+                data: averageLevels,
+                borderWidth: 2,
+                tension: 0.3,
+                spanGaps: false
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: "Sound Level (dBFS)"
+                    }
+                }
+            }
+        }
+    });
+}
+function renderEnvironmentChart() {
+    const period = patternsPeriod.value;
+    const selectedDate = patternsDate.value;
+
+    const { startDate, endDate } =
+        getSelectedDateRange(period, selectedDate);
+
+    const filteredData = filterObservationsByDate(
+        environmentObservationData,
+        startDate,
+        endDate
+    );
+
+    const labels = getPeriodLabels(
+        period,
+        startDate,
+        endDate
+    );
+
+    function calculateAverage(field, label) {
+        const observations = filteredData.filter(item => {
+            const date = getMalaysiaDate(item.observedAt);
+
+            if (!date) return false;
+
+            if (period === "daily") {
+                return (
+                    getDateKey(date) === selectedDate &&
+                    date.getHours() === Number(label.slice(0, 2))
+                );
+            }
+
+            return getDateKey(date) === label;
+        });
+
+        if (observations.length === 0) return null;
+
+        const total = observations.reduce(
+            (sum, item) => sum + Number(item[field]),
+            0
+        );
+
+        return Number((total / observations.length).toFixed(2));
+    }
+
+    const ctx = document.getElementById("environmentPatternsChart");
+
+    if (window.environmentChart) {
+        window.environmentChart.destroy();
+    }
+
+    window.environmentChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: "Temperature (°C)",
+                    data: labels.map(label =>
+                        calculateAverage("temperature", label)
+                    ),
+                    borderWidth: 2
+                },
+                {
+                    label: "Humidity (%)",
+                    data: labels.map(label =>
+                        calculateAverage("humidity", label)
+                    ),
+                    borderWidth: 2
+                },
+                {
+                    label: "Light Intensity (lux)",
+                    data: labels.map(label =>
+                        calculateAverage("lightIntensity", label)
+                    ),
+                    borderWidth: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+onAuthStateChanged(auth, (user) => {
+    
+    if (user) {
+        console.log("Study Patterns student:", user.uid);
+        document.getElementById("patternsStatus").textContent =
+            "Connected. Loading your study observations...";
+            loadStudentObservations(user.uid);
+
+    } else {
+        console.log("No student session found.");
+        document.getElementById("patternsStatus").textContent =
+            "Please log in to view your study patterns.";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
